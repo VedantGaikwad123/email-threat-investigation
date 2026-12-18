@@ -1,0 +1,8 @@
+From: Security <alert@notice-center.org>
+To: user@solvexindustries.com
+Subject: Review login
+Authentication-Results: spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Check https://microsoft.com:x@evil-attacker.com/login now.

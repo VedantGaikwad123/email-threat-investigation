@@ -129,15 +129,14 @@ For every check performed, record in the OSINT Verification Log:
 
 ## PHASE 4 — Risk Classification
 
-### Step 4.1 — Apply a Consistent Rubric
-Use this scale across all emails so classifications are principled, not arbitrary:
+### Step 4.1 — Apply a Consistent 3-Tier Rubric
+Use this standardized 3-tier scale across all emails, the parser, the dashboard, and the report so classifications are principled and consistent:
 
 | Risk Level | Criteria |
 |---|---|
-| **Critical** | Confirmed malicious domain/URL (VirusTotal hits) + attachment with executable/macro risk + active credential-harvesting behavior, especially combined with spoofed authority and urgency language |
-| **High** | Spoofed/lookalike domain or display-name mismatch + suspicious link, even without a confirmed VirusTotal hit yet, but strong OSINT suspicion |
-| **Medium** | Some red flags present (urgency language, minor header anomaly, unverified sender) but no confirmed malicious infrastructure |
-| **Low** | Sender domain verified legitimate, headers pass authentication, no malicious indicators found |
+| **SUSPICIOUS** | Failed email authentication (`SPF`/`DKIM`/`DMARC` fail or all `none`), typosquatting/homoglyph/lookalike domain, credential-harvesting URL, executive BEC wire/gift-card fraud, internal-sender `Reply-To` hijack (suspected account compromise), or high-risk macro/executable/RTLO attachment |
+| **MEDIUM RISK** | Valid or partial authentication (`SPF`/`DKIM` pass) combined with anomalous behavior (`Reply-To` domain mismatch on vendor mail, unexpected bank-detail change request, `dmarc=none` with unsolicited PII request or archive attachment) |
+| **SAFE** | Valid `SPF`, `DKIM`, and `DMARC` pass; legitimate sender/relay origin; no mismatched links, suspicious attachments, or anomalous requests |
 
 ### Step 4.2 — Classify Each Email
 - Assign one risk level per email.

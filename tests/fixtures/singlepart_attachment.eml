@@ -1,0 +1,10 @@
+From: Sender <sender@external-docs.org>
+To: user@solvexindustries.com
+Subject: Single-part attachment
+Authentication-Results: spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: application/pdf; name="Report.v2.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Report.v2.pdf"
+
+UERGX0RPVF9WRVJTSU9O

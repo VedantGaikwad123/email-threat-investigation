@@ -10,10 +10,13 @@ A complete, end-to-end **Security Operations Center (SOC) email threat investiga
 email-threat-investigation/
 ├── email_threat_investigation_plan.md     # Operational methodology & phase-by-phase blueprint
 ├── email_threat_investigation_report.md   # Full forensic investigation report (13 email cases)
-├── dashboard.html                         # 🖥️  Interactive SOC HTML dashboard (open in browser)
-├── soc_email_parser.py                    # 🐍 Automated EML header & IOC extractor tool
+├── dashboard.html                         # 🖥️  Offline-safe interactive SOC dashboard (supports loading parsed_iocs.json)
+├── soc_email_parser.py                    # 🐍 Automated EML header, auth, anomaly & IOC extractor tool
 ├── generate_sample_emails.py              # 🐍 Synthetic .eml test file generator
 ├── requirements.txt                       # Dependency manifest (stdlib only)
+├── tests/                                 # 🧪 Unit tests & adversarial .eml fixtures
+│   ├── test_parser.py
+│   └── fixtures/
 └── sample_emails/                         # 13 synthetic .eml evidence artifacts
     ├── Email_01.eml                       # IT Helpdesk — Password Expiry Reminder (SAFE)
     ├── Email_02.eml                       # Mailbox Full Suspension Lure (SUSPICIOUS)
@@ -73,6 +76,12 @@ This produces a consolidated `parsed_iocs.json` containing extracted headers, li
 python soc_email_parser.py --eml sample_emails/Email_05.eml --output ceo_fraud_iocs.json
 ```
 
+### 5. Run Automated Unit Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ---
 
 ## 🛠️ Tool Reference — `soc_email_parser.py`
@@ -83,25 +92,29 @@ The core SOC automation tool. Parses raw `.eml` files and extracts threat intell
 
 | Artifact | Field / Data |
 | :--- | :--- |
-| **Email Headers** | From, To, Reply-To, Return-Path, Date, Subject, Message-ID, Authentication-Results |
-| **Authentication** | SPF / DKIM / DMARC pass/fail status from `Authentication-Results` header |
-| **Hyperlinks** | All URLs from body (plain-text and HTML), cleaned of trailing punctuation |
-| **IP Addresses** | Public IPs extracted from headers and body (RFC1918 private IPs filtered out) |
-| **Domains** | Extracted from all parsed URLs |
-| **Attachments** | Filename, content-type, size in bytes, SHA-256 hash, high-risk extension flag |
+| **Email Headers** | From, To, Reply-To, Return-Path, Date, Subject, Message-ID, Authentication-Results, duplicate-header detection |
+| **Authentication** | Structured SPF / DKIM / DMARC pass/fail/none verdicts parsed from all `Authentication-Results` headers |
+| **Hyperlinks** | URLs from plain-text & HTML (`<a>` anchor text mismatch, userinfo `@` obfuscation, `www.` host normalization) |
+| **IP Addresses** | Public IPv4 & IPv6 addresses extracted from headers and body (non-global/private/reserved IPs filtered out) |
+| **Domains & Addresses** | Domains from URLs and sender/Reply-To/Return-Path headers, lookalike/punycode checks, mismatched `Reply-To` addresses |
+| **Attachments** | Filename, content-type, size in bytes, SHA-256 hash, high-risk & double-extension checks, RTLO/control character detection, isolated `message/rfc822` handling |
+| **Risk Triage** | Automated 3-tier classification (`SAFE` / `MEDIUM RISK` / `SUSPICIOUS`) aligned with the investigation rubric |
 
 ### CLI Arguments
 
 ```
 usage: soc_email_parser.py [-h] [--eml EML] [--dir DIR] [--output OUTPUT]
-                           [--export-csv CSV_FILE] [-v]
+                           [--export-csv CSV_FILE] [--include-safe]
+                           [--max-size-mb MAX_SIZE_MB] [-v]
 
 options:
-  --eml        PATH    Path to a single .eml file to analyze
-  --dir        PATH    Path to a directory containing multiple .eml files
-  --output     FILE    Output JSON file path (default: analysis_output.json)
-  --export-csv FILE    Export deduplicated IOC list as CSV
-  -v, --verbose        Enable verbose debug logging
+  --eml         PATH    Path to a single .eml file to analyze
+  --dir         PATH    Path to a directory containing multiple .eml files
+  --output      FILE    Output JSON file path (default: analysis_output.json)
+  --export-csv  FILE    Export deduplicated, formula-safe IOC list as CSV
+  --include-safe        Include IOCs from SAFE emails in CSV export
+  --max-size-mb N       Maximum .eml file size in MiB (default: 25)
+  -v, --verbose         Enable verbose debug logging
 ```
 
 ### Sample JSON Output (truncated)
@@ -110,16 +123,24 @@ options:
 {
   "file": "Email_05.eml",
   "headers": {
-    "From": "Rajeev Malhotra (MD) <rajeev.malhotra.md@gmail-corpmail.com>",
+    "From": "Rajeev Malhotra (Managing Director) <rajeev.malhotra.md@gmail-corpmail.com>",
     "Reply-To": "rajeev.malhotra.md@gmail-corpmail.com",
-    "Subject": "Confidential – Immediate Wire Transfer Required (Time Sensitive)",
+    "Subject": "Confidential - Immediate Wire Transfer Required (Time Sensitive)",
     "Authentication-Results": "spf=none; dkim=none; dmarc=none"
   },
-  "attachments": [],
-  "extracted_links": [],
+  "authentication": {
+    "spf": "none",
+    "dkim": "none",
+    "dmarc": "none"
+  },
+  "risk_assessment": {
+    "classification": "SUSPICIOUS",
+    "score": 60
+  },
   "iocs": {
-    "ips": [],
-    "domains": [],
+    "ips": ["45.137.22.9"],
+    "domains": ["gmail-corpmail.com"],
+    "external_unverified_domains": ["gmail-corpmail.com"],
     "urls": [],
     "hashes": []
   }
@@ -154,7 +175,7 @@ Full methodology details: [email_threat_investigation_plan.md](email_threat_inve
 | **MEDIUM RISK / Suspicious** | 2 (15.4%) |
 | **SUSPICIOUS / Malicious** | 6 (46.1%) |
 | **DMARC Failures** | 6 (46.1%) |
-| **Unique IOCs Extracted** | 14+ Domains, IPs, Filenames, Hashes |
+| **Unique IOCs Extracted** | 27 (11 Domains, 7 IPv4s, 4 URLs, 2 Filenames, 2 SHA-256 Hashes, 1 Email Address) |
 
 ### Attack Vectors Investigated
 
@@ -196,7 +217,7 @@ This project uses **Python standard library only** — no `pip install` required
 # Compatible with Python 3.8+
 ```
 
-Modules used internally: `email`, `os`, `re`, `json`, `hashlib`, `argparse`, `urllib.parse`
+Modules used internally: `argparse`, `csv`, `email`, `hashlib`, `html`, `html.parser`, `ipaddress`, `json`, `logging`, `os`, `re`, `sys`, `unicodedata`, `urllib.parse`, `unittest`
 
 ---
 
@@ -204,7 +225,7 @@ Modules used internally: `email`, `os`, `re`, `json`, `hashlib`, `argparse`, `ur
 
 | File | Description |
 | :--- | :--- |
-| `dashboard.html` | 🖥️ Interactive SOC dashboard — open in any browser, no server needed |
+| `dashboard.html` | 🖥️ Offline-safe interactive SOC dashboard (supports loading `parsed_iocs.json` in browser) |
 | `email_threat_investigation_report.md` | Full SOC forensic report (headers, evidence, OSINT, remediation) |
 | `parsed_iocs.json` | Consolidated JSON output of all extracted IOCs from 13 emails |
 | `iocs_export.csv` | Flat IOC list (use `--export-csv`) ready for SIEM/firewall import |

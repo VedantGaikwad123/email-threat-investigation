@@ -1,0 +1,20 @@
+From: Support <help@external-vendor.org>
+To: user@solvexindustries.com
+Subject: HTML and www test
+Authentication-Results: spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="utf-8"
+
+Visit www.phishing-portal.net/signin for details.
+
+--b1
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Sign in at <a href="https://evil-redirect.org/login?a=1&amp;b=2">https://login.microsoft.com/auth</a></p>
+</body></html>
+
+--b1--

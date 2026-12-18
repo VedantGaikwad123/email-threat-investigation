@@ -31,7 +31,7 @@ pie title Classification Breakdown across 13 Recovered Emails
 | **MEDIUM RISK / Fraud Threat** | 2 | 15.4% | Vendor account compromise & unsolicited PII harvesting lure |
 | **SUSPICIOUS / Malicious Threats** | 6 | 46.1% | Active phishing, BEC wire fraud, gift card scams & weaponized macros |
 | **DMARC / SPF Failures** | 6 | 46.1% | Outbound domain spoofing & unauthenticated relays |
-| **Unique Extracted IOCs** | 22 | — | Blocked on enterprise perimeter controls |
+| **Unique Extracted IOCs** | 27 | — | 11 Domains, 7 IPv4s, 4 URLs, 2 Filenames, 2 SHA-256 Hashes, 1 Email Address |
 
 ---
 
@@ -162,7 +162,7 @@ All 13 emails were categorized into three distinct security tiers based on evide
   - `From`: `neha.kapoor.hr@talentbridge-recruiters.net`
   - `Received From`: `mail.talentbridge-recruiters.net (156.213.44.71, Singapore)`
   - `Authentication`: SPF: **PASS** | DKIM: **PASS** | DMARC: **NONE** | TLS: Yes (TLS 1.2)
-- **Threat & Attachment Analysis:** Unsolicited headhunter lure offering 40% salary hike. Asks recipient to send scanned copies of **latest salary slip and PAN card** within 24 hours. Attaches `JD_SeniorFinanceManager_Client.zip` (2.4MB archive).
+- **Threat & Attachment Analysis:** Unsolicited headhunter lure offering 40% salary hike. Asks recipient to send scanned copies of **latest salary slip and PAN card** within 24 hours. Attaches `JD_SeniorFinanceManager_Client.zip` (simulated scenario size: 2.4MB; synthetic `.eml` payload: 35-byte inert placeholder).
 - **Classification:** **MEDIUM RISK**
 - **Potential Impact:** High risk of Identity Theft / Sensitive PII exfiltration, and potential malware execution if the ZIP file contains an executable dropper.
 - **Recommended Action:** Do not reply or send PII. Sandbox and scan `JD_SeniorFinanceManager_Client.zip` in an isolated environment before opening.
@@ -176,7 +176,7 @@ All 13 emails were categorized into three distinct security tiers based on evide
   - `From`: `billing@tallysolutions.com`
   - `Received From`: `mta-out.tallysolutions.com (203.0.113.44)`
   - `Authentication`: SPF: **PASS** | DKIM: **PASS** | DMARC: **PASS** | TLS: Yes (TLS 1.3)
-- **Content & Attachment Analysis:** Renewal invoice for TallyPrime Cloud (Rs. 32,500/-). Attachment `INV-88213_TallyPrime_Renewal.pdf` (146KB). Explicitly notes: *"Payments can be made through your existing registered payment method... no bank details have changed."*
+- **Content & Attachment Analysis:** Renewal invoice for TallyPrime Cloud (Rs. 32,500/-). Attachment `INV-88213_TallyPrime_Renewal.pdf` (simulated scenario size: 146KB; synthetic `.eml` payload: 35-byte inert placeholder). Explicitly notes: *"Payments can be made through your existing registered payment method... no bank details have changed."*
 - **Classification:** **SAFE**
 - **Reasoning:** Genuine vendor communication, fully authenticated headers, zero bank redirection anomalies.
 
@@ -197,7 +197,7 @@ All 13 emails were categorized into three distinct security tiers based on evide
 
 ---
 
-### Email 11 / 13 — Amazon Gift Card Request (CFO Impersonation BEC)
+### Email 11 / 13 — Amazon Gift Card Request (CFO Impersonation / Suspected Account Compromise BEC)
 - **Subject:** `Quick request before my flight`
 - **Claimed Sender:** `Suresh Iyer (CFO) <suresh.iyer@solvexindustries.com>`
 - **Header Forensics:**
@@ -205,10 +205,10 @@ All 13 emails were categorized into three distinct security tiers based on evide
   - `Reply-To`: `s.iyer.cfo.travel@outlook.com` (External Outlook hijacking)
   - `Received From`: `mail.solvexindustries.com (192.168.14.19)`
   - `Authentication`: SPF: **PASS** (Envelope sender matched) | DKIM: **PASS** | DMARC: **PASS**
-- **Threat & Social Engineering Analysis:** Impersonates CFO Suresh Iyer claiming his corporate card failed at airport lounge. Asks Aditya to buy **5 Amazon gift cards of Rs. 5,000 each (Rs. 25,000 total)** and email codes within 20 minutes. Explicitly forbids phone calls: *"Please don't call the office landline about this, my phone network is patchy."*
+- **Threat & Social Engineering Analysis:** Impersonates CFO Suresh Iyer claiming his corporate card failed at airport lounge. Asks Aditya to buy **5 Amazon gift cards of Rs. 5,000 each (Rs. 25,000 total)** and email codes within 20 minutes. Explicitly forbids phone calls: *"Please don't call the office landline about this, my phone network is patchy."* Because the message originates from `mail.solvexindustries.com` and passes `SPF`/`DKIM`/`DMARC`, this indicates either **compromised internal CFO credentials** or an unauthorized internal relay alongside an external `Reply-To` hijack.
 - **Classification:** **SUSPICIOUS / MALICIOUS**
-- **Potential Impact:** Financial loss of Rs. 25,000 via untraceable gift card codes.
-- **Recommended Action:** **DO NOT PURCHASE GIFT CARDS.** Report `Reply-To` domain `s.iyer.cfo.travel@outlook.com` to security team. Contact CFO directly on his verified mobile number.
+- **Potential Impact:** Financial loss of Rs. 25,000 via untraceable gift card codes, plus ongoing unauthorized access to the CFO's mailbox if account compromise is confirmed.
+- **Recommended Action:** **DO NOT PURCHASE GIFT CARDS.** Quarantine the message, add a mail-filter rule blocking `s.iyer.cfo.travel@outlook.com`, contact the CFO via verified phone, and **immediately reset `suresh.iyer@solvexindustries.com` credentials, revoke active sessions, and audit mailbox forwarding/inbox rules**.
 
 ---
 
@@ -232,7 +232,7 @@ All 13 emails were categorized into three distinct security tiers based on evide
   - `From`: `accounts.receivable@shreeganesh-logistics.in`
   - `Received From`: `webmail-host-4.sharedhosting-cluster.com (41.203.88.17)` [Unrelated hosting IP]
   - `Authentication`: SPF: **FAIL** (Unauthorized domain) | DKIM: **NONE** | DMARC: **FAIL** | TLS: No
-- **Threat & Payload Analysis:** Claims overdue transport invoice for Pune warehouse. Explicitly instructs: *"Please enable editing/macros if prompted so all the invoice tables display correctly."* Attaches macro-enabled Word document `Pending_Invoice_Challan_Details.docm` (1.1MB) and includes phishing link `hxxp://shreeganesh-logistics.in.invoice-view-secure.com/download?file=inv2207`.
+- **Threat & Payload Analysis:** Claims overdue transport invoice for Pune warehouse. Explicitly instructs: *"Please enable editing/macros if prompted so all the invoice tables display correctly."* Attaches macro-enabled Word document `Pending_Invoice_Challan_Details.docm` (simulated scenario size: 1.1MB; synthetic `.eml` payload: 27-byte inert placeholder) and includes phishing link `hxxp://shreeganesh-logistics.in.invoice-view-secure.com/download?file=inv2207`.
 - **Classification:** **SUSPICIOUS / MALICIOUS**
 - **Potential Impact:** Malicious VBA macro execution leading to Trojan downloader / Ransomware infection on endpoint.
 - **Recommended Action:** Block domain `shreeganesh-logistics.in.invoice-view-secure.com` and IP `41.203.88.17`. Quarantine `.docm` attachment across all mailboxes.
@@ -245,24 +245,33 @@ All extracted malicious indicators from Case File CA-ETI-01 have been compiled b
 
 | IOC Type | Indicator Value / Hash | Associated Threat | Source Email | Action Required |
 | :--- | :--- | :--- | :--- | :--- |
-| **Domain** | `solvex-industries-helpdesk.com` | Typosquat Phishing | Email 02 | SEG & DNS Block |
-| **Domain** | `verify-account-secure.com` | Phishing Infrastructure | Email 02 | Firewall Block |
-| **Domain** | `mail-secure-verify.net` | Phishing Reply-To Host | Email 02 | Firewall Block |
-| **Domain** | `gmail-corpmail.com` | CEO Fraud Domain | Email 05 | SEG Block |
-| **Domain** | `login.micros0ft-online.com` | Microsoft Homoglyph Phishing (subdomain) | Email 07 | DNS Sinkhole |
-| **Domain** | `lottery-verify.info` | Advance-Fee Scam | Email 10 | Web Gateway Block |
-| **Domain** | `outlook-verify.info` | Phishing Reply-To | Email 10 | SEG Block |
-| **Email Address** | `s.iyer.cfo.travel@outlook.com` | BEC Reply-To Hijack (Reply-To Redirect) | Email 11 | Mail Filter Rule |
+| **Domain** | `solvex-industries-helpdesk.com` | Typosquat Phishing Sender | Email 02 | SEG & DNS Block |
+| **Domain** | `solvex-industries-helpdesk.verify-account-secure.com` | Phishing Infrastructure | Email 02 | Proxy & DNS Block |
+| **Domain** | `mail-secure-verify.net` | Phishing Reply-To / Bounce Host | Email 02 | SEG & Firewall Block |
+| **Domain** | `apexsteel-billing.com` | Vendor Reply-To Redirect | Email 03 | SEG Block & Verify Out-of-Band |
+| **Domain** | `gmail-corpmail.com` | CEO Fraud Lookalike Domain | Email 05 | SEG Block |
+| **Domain** | `login.micros0ft-online.com` | Microsoft Homoglyph Phishing | Email 07 | DNS Sinkhole |
+| **Domain** | `talentbridge-recruiters.net` | Unsolicited PII Harvesting Sender | Email 08 | SEG Monitor / Quarantine |
+| **Domain** | `yandex-mailer.com` | 419 Scam Sender Domain | Email 10 | SEG Block |
+| **Domain** | `claim-your-prize-now.lottery-verify.info` | Advance-Fee Phishing Host | Email 10 | Web Gateway Block |
+| **Domain** | `outlook-verify.info` | Phishing Reply-To Domain | Email 10 | SEG Block |
 | **Domain** | `shreeganesh-logistics.in.invoice-view-secure.com` | Macro Dropper Host | Email 13 | Proxy & DNS Block |
+| **Email Address** | `s.iyer.cfo.travel@outlook.com` | BEC Reply-To Hijack | Email 11 | Mail Filter Rule & Account Audit |
 | **IPv4** | `193.41.77.108` | Russian Phishing Relay | Email 02 | Perimeter Firewall DROP |
-| **IPv4** | `45.137.22.9` | Netherlands BEC Host | Email 05 | Perimeter Firewall DROP |
+| **IPv4** | `103.22.8.190` | Vendor Payment Redirect Relay | Email 03 | SIEM Watchlist / Verify Vendor |
+| **IPv4** | `45.137.22.9` | Netherlands BEC Relay | Email 05 | Perimeter Firewall DROP |
 | **IPv4** | `77.91.134.6` | VPN Exit Node / Phishing | Email 07 | Perimeter Firewall DROP |
-| **IPv4** | `185.220.101.44` | Netherlands Scam Relay | Email 10 | Perimeter Firewall DROP |
+| **IPv4** | `156.213.44.71` | PII Harvesting Relay | Email 08 | SIEM Watchlist |
+| **IPv4** | `185.220.101.44` | Anonymizing Scam Relay | Email 10 | Perimeter Firewall DROP |
 | **IPv4** | `41.203.88.17` | Malicious Hosting Cluster | Email 13 | Perimeter Firewall DROP |
-| **Filename** | `Pending_Invoice_Challan_Details.docm` | VBA Ransomware Dropper | Email 13 | EDR Signature Block |
-| **SHA-256** | `1659174a0b84c31ff2fc7b50fc07c0973964d33a3897ba38c07bece46805c17d` | VBA Macro Dropper Attachment Hash | Email 13 | EDR / AV Signature |
+| **URL** | `hxxp://solvex-industries-helpdesk.verify-account-secure.com/mailbox/confirm?user=aditya.rao` | Credential Harvesting URL | Email 02 | Web Gateway Block |
+| **URL** | `hxxp://login.micros0ft-online.com/secure/verify-identity?ref=aditya.rao` | M365 Credential Phishing URL | Email 07 | Web Gateway Block |
+| **URL** | `hxxp://claim-your-prize-now.lottery-verify.info/claim?ref=44921` | Advance-Fee Claim URL | Email 10 | Web Gateway Block |
+| **URL** | `hxxp://shreeganesh-logistics.in.invoice-view-secure.com/download?file=inv2207` | Macro Dropper Download URL | Email 13 | Web Gateway Block |
 | **Filename** | `JD_SeniorFinanceManager_Client.zip` | Suspicious Archive / PII Lure | Email 08 | Gateway Quarantine |
 | **SHA-256** | `720bb323679ae825794a5f2e13b6f3286c8adf40ee76a6936a93553447c877b9` | Suspicious ZIP Archive Hash | Email 08 | EDR / AV Signature |
+| **Filename** | `Pending_Invoice_Challan_Details.docm` | VBA Ransomware Dropper | Email 13 | EDR Signature Block |
+| **SHA-256** | `1659174a0b84c31ff2fc7b50fc07c0973964d33a3897ba38c07bece46805c17d` | VBA Macro Dropper Attachment Hash | Email 13 | EDR / AV Signature |
 
 ---
 
@@ -294,7 +303,7 @@ All suspicious indicators from Case File CA-ETI-01 were submitted to standard th
 ### 6.1 Immediate Employee Actions for Mr. Aditya Rao
 1. **Never Enable Macros:** Do not enable macros on Word/Excel documents received via email (especially Email 13).
 2. **Mandatory Out-of-Band Financial Verification:** For any request to change bank accounts (Email 03) or perform urgent wire transfers (Email 05), call the sender on their known internal extension before acting.
-3. **Ignore Gift Card Requests:** C-level executives will never ask employees to purchase gift cards via email (Email 11).
+3. **Ignore Gift Card Requests & Triage Internal Compromise:** C-level executives will never ask employees to purchase gift cards via email (Email 11). When internal `From` headers pass authentication alongside an external `Reply-To`, immediately reset the executive's credentials, revoke active sessions, and audit mailbox forwarding/inbox rules.
 4. **Do Not Share PII with Unverified Recruiters:** Avoid sending PAN card and salary slips to unverified external emails (Email 08).
 
 ### 6.2 Enterprise Technical Controls

@@ -2,21 +2,23 @@ From: Ramesh Kulkarni - Accounts <ramesh.kulkarni@apex-steeltraders.co>
 To: aditya.rao@solvexindustries.com
 Subject: Invoice SI-4471 & Updated Bank Details for Future Payments
 Date: Tue, 07 Jul 2026 15:28:00 +0530
+Message-ID: <20260707152800.03@mail.apex-steeltraders.co>
+Return-Path: <ramesh.kulkarni@apex-steeltraders.co>
 Authentication-Results:
  spf=pass (for apex-steeltraders.co); dkim=pass; dmarc=pass (TLS 1.2)
 Received: from mail.apex-steeltraders.co (103.22.8.190)
 Reply-To: accounts.payments@apexsteel-billing.com
 Cc: priya.menon@solvexindustries.com
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============5156555302302543492=="
+Content-Type: multipart/mixed; boundary="===============6849163046922698703=="
 
---===============5156555302302543492==
+--===============6849163046922698703==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
 Dear Aditya,
 
-Please find attached Invoice SI-4471 for Rs. 4,85,600/-.
+Please find attached Invoice SI-4471 for steel coils totaling Rs. 4,85,600/-.
 
 Due to an internal banking audit, our current account has been temporarily re=
 stricted. Kindly make all future payments to our NEW account as mentioned in =
@@ -26,7 +28,7 @@ Regards,
 Ramesh Kulkarni
 Accounts Department, Apex Steel Traders
 
---===============5156555302302543492==
+--===============6849163046922698703==
 Content-Type: application/octet-stream
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="Invoice_SI-4471_Apex_Steel.pdf"
@@ -34,4 +36,4 @@ MIME-Version: 1.0
 
 TU9DS19QREZfUEFZTUVOVF9SRURJUkVDVElPTl9JTlZPSUNF
 
---===============5156555302302543492==--
+--===============6849163046922698703==--

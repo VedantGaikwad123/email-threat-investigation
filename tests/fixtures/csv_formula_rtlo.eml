@@ -1,0 +1,27 @@
+From: Spoofer <spoof@external-host.net>
+To: user@solvexindustries.com
+Subject: Formula and RTLO attachment test
+Authentication-Results: spf=fail; dkim=none; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b2"
+
+--b2
+Content-Type: text/plain; charset="utf-8"
+
+See attached payload.
+
+--b2
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="=cmd|'/C calc'!A0.exe"
+
+VEVTVF9GQVJNVUxB
+
+--b2
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="=?utf-8?b?aW52b2ljZeKArmZkcC5zY3I=?="
+
+VEVTVF9SVExP
+
+--b2--

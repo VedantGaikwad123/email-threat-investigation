@@ -1,0 +1,10 @@
+From: Trusted Admin <admin@solvexindustries.com>
+From: Attacker <attacker@evil-sender.net>
+To: user@solvexindustries.com
+Subject: Duplicate header smuggling test
+Authentication-Results: spf=pass; dkim=pass; dmarc=pass
+Authentication-Results: spf=fail; dkim=fail; dmarc=fail
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Please review the policy.

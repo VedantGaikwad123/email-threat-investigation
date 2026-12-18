@@ -1,0 +1,25 @@
+From: Analyst <analyst@solvexindustries.com>
+To: soc@solvexindustries.com
+Subject: Forwarded suspicious mail
+Authentication-Results: spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer"
+
+--outer
+Content-Type: text/plain; charset="utf-8"
+
+Forwarding suspicious email for review.
+
+--outer
+Content-Type: message/rfc822; name="forwarded.eml"
+Content-Disposition: attachment; filename="forwarded.eml"
+
+From: Bad <bad@nested-evil.org>
+To: victim@solvexindustries.com
+Subject: Nested mail
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Click http://nested-evil.org/payload now!
+
+--outer--

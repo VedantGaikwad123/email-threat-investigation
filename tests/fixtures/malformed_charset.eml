@@ -1,0 +1,8 @@
+From: Sender <sender@weird-encoding.org>
+To: user@solvexindustries.com
+Subject: Bad charset test
+Authentication-Results: spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="unknown-bad-charset"
+
+Fallback decode body with http://fallback-domain.org/check

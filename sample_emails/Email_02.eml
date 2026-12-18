@@ -2,13 +2,19 @@ From: IT Support Desk <support@solvex-industries-helpdesk.com>
 To: aditya.rao@solvexindustries.com
 Subject: URGENT: Your Mailbox Storage is FULL - Verify Now to Avoid Suspension
 Date: Sun, 05 Jul 2026 23:47:00 +0530
+Message-ID: <20260705234700.02@static-cloud.ru>
+Return-Path: <bounce@mail-secure-verify.net>
 Authentication-Results:
  spf=fail; dkim=fail; dmarc=fail (Reject policy overridden)
 Received: from unknown-host-193.41.77.108.static-cloud.ru (193.41.77.108)
 Reply-To: recovery-team@mail-secure-verify.net
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============2667990128320555096=="
+
+--===============2667990128320555096==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-MIME-Version: 1.0
 
 Dear User,
 
@@ -21,3 +27,24 @@ count-secure.com/mailbox/confirm?user=3Daditya.rao
 Failure to verify within 24 hours will result in permanent loss of access.
 
 IT Support Team
+
+--===============2667990128320555096==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<!DOCTYPE html><html><body><p>Dear User,<br>
+<br>
+Your mailbox has exceeded its allocated 5GB limit. Mailboxes exceeding this l=
+imit for more than 24 hours will be automatically suspended.<br>
+<br>
+Verify your identity IMMEDIATELY: http://solvex-industries-helpdesk.verify-ac=
+count-secure.com/mailbox/confirm?user=3Daditya.rao<br>
+<br>
+Failure to verify within 24 hours will result in permanent loss of access.<br>
+<br>
+IT Support Team</p><p><a href=3D"http://solvex-industries-helpdesk.verify-acc=
+ount-secure.com/mailbox/confirm?user=3Daditya.rao">Verify Mailbox Now</a></p>=
+</body></html>
+
+--===============2667990128320555096==--

@@ -3,10 +3,16 @@
 # Compatible with Python 3.8+
 #
 # Modules used internally:
-#   email       - EML file parsing (headers, MIME parts, attachments)
-#   os          - File system operations
-#   re          - Regular expressions for IOC extraction (IPs, URLs, domains)
-#   json        - Structured JSON output for parsed IOC data
-#   hashlib     - SHA-256 hash computation for attachment payloads
-#   argparse    - Command-line interface argument parsing
-#   urllib.parse - URL parsing and domain extraction
+#   argparse     - Command-line interface argument parsing
+#   csv          - Deduplicated, formula-safe IOC CSV export
+#   email        - EML file parsing (headers, MIME parts, attachments, addresses)
+#   hashlib      - SHA-256 hash computation for attachment payloads
+#   html         - HTML entity decoding and HTML anchor/href extraction
+#   ipaddress    - IPv4/IPv6 global vs private/reserved filtering
+#   json         - Structured JSON output for parsed IOC data
+#   logging      - Console diagnostics
+#   os, sys      - File system and CLI process operations
+#   re           - Regular expressions for IOC and header extraction
+#   unicodedata  - Detection of Unicode format/bidi control characters
+#   urllib.parse - URL parsing and hostname extraction
+#   unittest     - Automated regression test suite (tests/test_parser.py)

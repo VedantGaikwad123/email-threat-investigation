@@ -2,14 +2,20 @@ From: Accounts Receivable <accounts.receivable@shreeganesh-logistics.in>
 To: aditya.rao@solvexindustries.com
 Subject: Pending Invoice - Please Review & Process on Priority
 Date: Mon, 13 Jul 2026 17:58:00 +0530
+Message-ID: <20260713175800.13@sharedhosting-cluster.com>
+Return-Path: <accounts.receivable@shreeganesh-logistics.in>
 Authentication-Results:
  spf=fail (domain not authorised to send); dkim=none; dmarc=fail
 Received: from webmail-host-4.sharedhosting-cluster.com (41.203.88.17)
 Reply-To: accounts.receivable@shreeganesh-logistics.in
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============3794645962247300611=="
+Content-Type: multipart/mixed; boundary="===============6069140440533173279=="
 
---===============3794645962247300611==
+--===============6069140440533173279==
+Content-Type: multipart/alternative;
+ boundary="===============1288974987216909317=="
+
+--===============1288974987216909317==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -18,8 +24,8 @@ Dear Sir,
 Please find attached the pending transport invoice for the last three consign=
 ments to your Pune warehouse. Kindly process the payment at the earliest.
 
-Please enable editing/macros if prompted so all invoice tables display correc=
-tly, as the file was generated on an older billing system.
+Please enable editing/macros if prompted so all the invoice tables display co=
+rrectly, as the file was generated on an older billing system.
 
 Download here: http://shreeganesh-logistics.in.invoice-view-secure.com/downlo=
 ad?file=3Dinv2207
@@ -28,7 +34,31 @@ Thank you,
 Accounts Receivable Team
 Shree Ganesh Logistics
 
---===============3794645962247300611==
+--===============1288974987216909317==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<!DOCTYPE html><html><body><p>Dear Sir,<br>
+<br>
+Please find attached the pending transport invoice for the last three consign=
+ments to your Pune warehouse. Kindly process the payment at the earliest.<br>
+<br>
+Please enable editing/macros if prompted so all the invoice tables display co=
+rrectly, as the file was generated on an older billing system.<br>
+<br>
+Download here: http://shreeganesh-logistics.in.invoice-view-secure.com/downlo=
+ad?file=3Dinv2207<br>
+<br>
+Thank you,<br>
+Accounts Receivable Team<br>
+Shree Ganesh Logistics</p><p><a href=3D"http://shreeganesh-logistics.in.invoi=
+ce-view-secure.com/download?file=3Dinv2207">Download Invoice Copy</a></p></bo=
+dy></html>
+
+--===============1288974987216909317==--
+
+--===============6069140440533173279==
 Content-Type: application/octet-stream
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
@@ -37,4 +67,4 @@ MIME-Version: 1.0
 
 TU9DS19ET0NNX1ZCQV9NQUNST19QQVlMT0FE
 
---===============3794645962247300611==--
+--===============6069140440533173279==--
