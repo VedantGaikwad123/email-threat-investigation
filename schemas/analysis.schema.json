@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SOC Email Threat Intelligence Analysis Report v2.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "evidence",
+    "email",
+    "iocs",
+    "enrichment",
+    "detection",
+    "recommendations",
+    "limitations",
+    "file",
+    "headers",
+    "authentication",
+    "risk_assessment"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0" },
+    "analysis_id": { "type": "string", "minLength": 1 },
+    "case_id": { "type": ["string", "null"] },
+    "file": { "type": "string", "minLength": 1 },
+    "evidence": {
+      "type": "object",
+      "required": ["filename", "sha256", "size_bytes", "ingested_at", "parser_version"],
+      "properties": {
+        "filename": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "ingested_at": { "type": "string" },
+        "parser_version": { "type": "string" }
+      }
+    },
+    "email": {
+      "type": "object",
+      "required": ["headers", "authentication", "body_analysis", "urls", "attachments"],
+      "properties": {
+        "headers": { "type": "object" },
+        "authentication": { "type": "object" },
+        "body_analysis": { "type": "object" },
+        "urls": { "type": "array" },
+        "attachments": { "type": "array" }
+      }
+    },
+    "iocs": {
+      "type": "object",
+      "required": ["ips", "domains", "external_unverified_domains", "urls", "hashes", "suspicious_filenames", "email_addresses"],
+      "properties": {
+        "ips": { "type": "array", "items": { "type": "string" } },
+        "domains": { "type": "array", "items": { "type": "string" } },
+        "external_unverified_domains": { "type": "array", "items": { "type": "string" } },
+        "urls": { "type": "array", "items": { "type": "string" } },
+        "hashes": { "type": "array", "items": { "type": "string" } },
+        "suspicious_filenames": { "type": "array", "items": { "type": "string" } },
+        "email_addresses": { "type": "array", "items": { "type": "string" } },
+        "ip_sources": { "type": "object" },
+        "domain_sources": { "type": "object" }
+      }
+    },
+    "enrichment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["indicator", "type", "provider", "verdict", "confidence", "checked_at", "source_status"],
+        "properties": {
+          "indicator": { "type": "string" },
+          "type": { "type": "string" },
+          "provider": { "type": "string" },
+          "verdict": { "type": "string", "enum": ["MALICIOUS", "SUSPICIOUS", "CLEAN", "UNKNOWN", "ERROR"] },
+          "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+          "detections": { "type": ["object", "integer", "null"] },
+          "checked_at": { "type": "string" },
+          "source_status": { "type": "string" },
+          "source_reference": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "required": ["classification", "legacy_classification", "severity", "confidence", "score", "review_required", "evidence", "dimensions", "rule_version"],
+      "properties": {
+        "classification": { "type": "string", "enum": ["SAFE", "MEDIUM_RISK", "HIGH_RISK", "NEEDS_REVIEW"] },
+        "legacy_classification": { "type": "string", "enum": ["SAFE", "MEDIUM RISK", "SUSPICIOUS"] },
+        "severity": { "type": "string", "enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "score": { "type": "integer", "minimum": 0 },
+        "review_required": { "type": "boolean" },
+        "evidence_count": { "type": "integer", "minimum": 0 },
+        "rule_version": { "type": "string" },
+        "dimensions": { "type": "object" },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rule_id", "dimension", "signal", "weight", "reason"],
+            "properties": {
+              "rule_id": { "type": "string" },
+              "dimension": { "type": "string" },
+              "signal": { "type": "string" },
+              "weight": { "type": "integer" },
+              "observed_value": {},
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "recommendations": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "risk_assessment": {
+      "type": "object",
+      "required": ["classification", "score", "reasons"],
+      "properties": {
+        "classification": { "type": "string" },
+        "score": { "type": "integer" },
+        "severity": { "type": "string" },
+        "confidence": { "type": "string" },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

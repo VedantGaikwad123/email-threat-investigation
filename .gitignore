@@ -2,6 +2,7 @@
 parsed_iocs.json
 iocs_export.csv
 analysis_output.json
+ti_cache.json
 
 # OS & editor artifacts
 .DS_Store

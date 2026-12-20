@@ -83,13 +83,18 @@
     .tl-bar.safe{background:var(--safe-bg);color:var(--safe);border:1px solid rgba(16,185,129,.3)}
     .tl-bar.medium{background:var(--medium-bg);color:var(--medium);border:1px solid rgba(245,158,11,.3)}
     .tl-bar.critical{background:var(--critical-bg);color:var(--critical);border:1px solid rgba(239,68,68,.3)}
+    .tl-bar.review{background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
+    .tl-bar.error{background:rgba(148,163,184,.12);color:#cbd5e1;border:1px solid rgba(148,163,184,.3)}
     .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
     .badge.safe{background:var(--safe-bg);color:var(--safe);border:1px solid rgba(16,185,129,.25)}
     .badge.medium{background:var(--medium-bg);color:var(--medium);border:1px solid rgba(245,158,11,.25)}
     .badge.critical{background:var(--critical-bg);color:var(--critical);border:1px solid rgba(239,68,68,.25)}
+    .badge.review{background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
+    .badge.error{background:rgba(148,163,184,.14);color:#cbd5e1;border:1px solid rgba(148,163,184,.3)}
+    .badge.sev-pill{background:rgba(99,102,241,.12);color:#c7d2fe;border:1px solid rgba(99,102,241,.28);font-family:var(--font-mono);font-size:10px}
     .email-list{display:flex;flex-direction:column;gap:10px}
     .email-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:border-color .2s}
-    .email-card.safe-card:hover{border-color:rgba(16,185,129,.3)}.email-card.medium-card:hover{border-color:rgba(245,158,11,.3)}.email-card.critical-card:hover{border-color:rgba(239,68,68,.3)}
+    .email-card.safe-card:hover{border-color:rgba(16,185,129,.3)}.email-card.medium-card:hover{border-color:rgba(245,158,11,.3)}.email-card.critical-card:hover{border-color:rgba(239,68,68,.3)}.email-card.review-card:hover{border-color:rgba(56,189,248,.35)}.email-card.error-card:hover{border-color:rgba(148,163,184,.35)}
     .email-header{width:100%;text-align:left;background:transparent;border:0;color:inherit;font-family:inherit;display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;transition:background .15s}
     .email-header:hover,.email-header:focus-visible{background:var(--bg-hover);outline:none}
     .email-num{font-size:11px;font-weight:700;color:var(--text-lo);font-family:var(--font-mono);min-width:42px}
@@ -114,6 +119,13 @@
     .muted-none{color:var(--text-lo);font-size:11px}
     .detail-wide{grid-column:1/-1}
     .reasoning-box{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;color:var(--text-mid);line-height:1.6}
+    .evidence-list{display:flex;flex-direction:column;gap:6px}
+    .evidence-row{background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:11.5px;color:var(--text-mid);line-height:1.45}
+    .rule-pill{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(99,102,241,.16);color:#c7d2fe;border:1px solid rgba(99,102,241,.3);margin-right:6px}
+    .weight-pill{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.28);margin-right:6px}
+    .attack-pill{display:inline-block;font-family:var(--font-mono);font-size:10.5px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.28);color:#fca5a5;padding:2px 8px;border-radius:4px;margin:2px 6px 2px 0}
+    .att-detail-box{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:11.5px;font-family:var(--font-mono);color:var(--text-mid);margin-bottom:6px;word-break:break-word}
+    .limitation-note{font-size:11.5px;color:#fcd34d;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22);border-radius:6px;padding:8px 10px;line-height:1.5}
     .ioc-controls{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
     #ioc-search{flex:1;min-width:220px;padding:9px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-hi);font-size:13px;font-family:var(--font-sans);outline:none;transition:border-color .2s}
     #ioc-search:focus{border-color:var(--accent)}
@@ -130,6 +142,7 @@
     .ioc-type-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--font-mono);white-space:nowrap}
     .ioc-type-badge.domain{background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
     .ioc-type-badge.ipv4{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+    .ioc-type-badge.ipv6{background:rgba(249,115,22,.12);color:#fdba74;border:1px solid rgba(249,115,22,.3)}
     .ioc-type-badge.url{background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
     .ioc-type-badge.filename{background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
     .ioc-type-badge.sha256{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
@@ -230,7 +243,8 @@
       <input type="text" id="ioc-search" placeholder="Search indicators, types, threats..." />
       <button type="button" class="filter-btn active" data-filter="all">All</button>
       <button type="button" class="filter-btn" data-filter="Domain">Domains</button>
-      <button type="button" class="filter-btn" data-filter="IPv4">IPs</button>
+      <button type="button" class="filter-btn" data-filter="IPv4">IPv4</button>
+      <button type="button" class="filter-btn" data-filter="IPv6">IPv6</button>
       <button type="button" class="filter-btn" data-filter="URL">URLs</button>
       <button type="button" class="filter-btn" data-filter="Filename">Files</button>
       <button type="button" class="filter-btn" data-filter="SHA-256">Hashes</button>
@@ -339,14 +353,22 @@ function formatPct(part, total) {
 }
 
 function animateCount(node, target, dur = 500) {
+  if (node._animFrameId) {
+    cancelAnimationFrame(node._animFrameId);
+    node._animFrameId = null;
+  }
   let start = null;
   function step(ts) {
     if (!start) start = ts;
     const p = Math.min((ts - start) / dur, 1);
     node.textContent = String(Math.round(target * p));
-    if (p < 1) requestAnimationFrame(step);
+    if (p < 1) {
+      node._animFrameId = requestAnimationFrame(step);
+    } else {
+      node._animFrameId = null;
+    }
   }
-  requestAnimationFrame(step);
+  node._animFrameId = requestAnimationFrame(step);
 }
 
 function computeStats(emails, iocs) {
@@ -354,11 +376,44 @@ function computeStats(emails, iocs) {
   const crit = emails.filter(e => e.risk === "critical").length;
   const med = emails.filter(e => e.risk === "medium").length;
   const safe = emails.filter(e => e.risk === "safe").length;
+  const review = emails.filter(e => e.risk === "review").length;
+  const err = emails.filter(e => e.risk === "error").length;
   const authFailures = emails.filter(e => {
     const a = e.auth || {};
-    return [a.spf, a.dkim, a.dmarc].some(v => v === "fail" || v === "none");
+    return [a.spf, a.dkim, a.dmarc].some(v => ["fail", "softfail", "permerror", "temperror", "none", "unknown"].includes(String(v || "").toLowerCase()));
   }).length;
-  return { total, crit, med, safe, iocCount: iocs.length, authFailures };
+  return { total, crit, med, safe, review, err, iocCount: iocs.length, authFailures };
+}
+
+function updateTopTechnique(emails) {
+  const vecEl = document.getElementById("top-vec");
+  const subEl = document.getElementById("top-vec-sub");
+  if (!emails.length) {
+    vecEl.textContent = "N/A";
+    subEl.textContent = "No messages loaded";
+    return;
+  }
+  const counts = new Map();
+  emails.forEach(e => {
+    if (e.risk === "safe" || e.risk === "error") return;
+    const t = e.technique || "Suspicious Indicator";
+    counts.set(t, (counts.get(t) || 0) + 1);
+  });
+  if (counts.size === 0) {
+    vecEl.textContent = "NONE";
+    subEl.textContent = "No threat vectors observed";
+    return;
+  }
+  let best = "";
+  let bestCnt = 0;
+  counts.forEach((cnt, key) => {
+    if (cnt > bestCnt) {
+      best = key;
+      bestCnt = cnt;
+    }
+  });
+  vecEl.textContent = best.length > 26 ? best.slice(0, 23) + "..." : best;
+  subEl.textContent = best + " (" + bestCnt + " case" + (bestCnt > 1 ? "s" : "") + ")";
 }
 
 function buildCards(stats) {
@@ -370,7 +425,7 @@ function buildCards(stats) {
   animateCount(document.getElementById("cnt-dmarc"), stats.authFailures);
 
   document.getElementById("pct-crit").textContent = formatPct(stats.crit, stats.total) + " of total";
-  document.getElementById("pct-med").textContent = formatPct(stats.med, stats.total) + " of total";
+  document.getElementById("pct-med").textContent = formatPct(stats.med, stats.total) + " of total" + (stats.review ? " (+" + stats.review + " review)" : "");
   document.getElementById("pct-safe").textContent = formatPct(stats.safe, stats.total) + " of total";
   document.getElementById("cases-heading").textContent = "Per-Email Forensic Analysis (" + stats.total + " Cases)";
 }
@@ -388,6 +443,8 @@ function buildChart(stats) {
     { label: "Medium Risk", count: stats.med, color: "#f59e0b" },
     { label: "Safe / Legitimate", count: stats.safe, color: "#10b981" }
   ];
+  if (stats.review > 0) segments.push({ label: "Needs Review", count: stats.review, color: "#38bdf8" });
+  if (stats.err > 0) segments.push({ label: "Parse Error", count: stats.err, color: "#64748b" });
 
   const r = 68;
   const cx = 90;
@@ -433,7 +490,7 @@ function buildChart(stats) {
     const dot = el("div", "legend-dot");
     dot.style.background = seg.color;
     row.appendChild(dot);
-    row.appendChild(document.createTextNode(seg.label + " — " + seg.count + " (" + formatPct(seg.count, stats.total) + ")"));
+    row.appendChild(document.createTextNode(seg.label + " \u2014 " + seg.count + " (" + formatPct(seg.count, stats.total) + ")"));
     legend.appendChild(row);
   });
 }
@@ -446,31 +503,38 @@ function buildTimeline() {
 
   if (activeEmails.length === 0) return;
 
-  const days = activeEmails.map((e, i) => (typeof e.dayNum === "number" ? e.dayNum : i));
-  const minDay = Math.min.apply(null, days);
-  const maxDay = Math.max.apply(null, days);
-  const span = Math.max(1, maxDay - minDay);
+  const days = activeEmails.map((e, i) => (typeof e.dayNum === "number" && Number.isFinite(e.dayNum) ? e.dayNum : i));
+  let minDay = days[0];
+  let maxDay = days[0];
+  for (let i = 1; i < days.length; i++) {
+    if (days[i] < minDay) minDay = days[i];
+    if (days[i] > maxDay) maxDay = days[i];
+  }
+  const span = maxDay - minDay;
 
   const uniqueTicks = [];
   const seenLabels = new Set();
   activeEmails.forEach((e, i) => {
-    const dVal = typeof e.dayNum === "number" ? e.dayNum : i;
+    const dVal = days[i];
     if (!seenLabels.has(e.date)) {
       seenLabels.add(e.date);
       uniqueTicks.push({ label: e.date, dayVal: dVal });
     }
   });
 
-  uniqueTicks.forEach(t => {
-    const pct = 6 + ((t.dayVal - minDay) / span) * 88;
+  const maxTicks = 12;
+  const tickStep = Math.max(1, Math.ceil(uniqueTicks.length / maxTicks));
+  uniqueTicks.forEach((t, idx) => {
+    if (idx % tickStep !== 0 && idx !== uniqueTicks.length - 1) return;
+    const pct = span === 0 ? 50 : 6 + ((t.dayVal - minDay) / span) * 88;
     const tick = el("span", "timeline-tick", t.label);
     tick.style.left = pct + "%";
     axis.appendChild(tick);
   });
 
   activeEmails.forEach((e, i) => {
-    const dVal = typeof e.dayNum === "number" ? e.dayNum : i;
-    const pct = 6 + ((dVal - minDay) / span) * 88;
+    const dVal = days[i];
+    const pct = span === 0 ? 50 : 6 + ((dVal - minDay) / span) * 88;
     const item = el("div", "tl-item");
     item.appendChild(el("span", "tl-label", "Email " + e.num));
 
@@ -487,13 +551,13 @@ function buildTimeline() {
 
 function makeAuthPill(label, val) {
   const lc = String(val || "unknown").toLowerCase();
-  const cls = lc === "pass" ? "pass" : lc === "fail" ? "fail" : "none";
+  const cls = lc === "pass" ? "pass" : (lc === "fail" || lc === "softfail" || lc === "permerror" || lc === "temperror") ? "fail" : "none";
   return el("span", "auth-pill " + cls, label + ": " + lc.toUpperCase());
 }
 
 function makeRiskBadge(r) {
-  const map = { safe: "safe", medium: "medium", critical: "critical" };
-  const lbl = { safe: "SAFE", medium: "MEDIUM RISK", critical: "SUSPICIOUS" };
+  const map = { safe: "safe", medium: "medium", critical: "critical", review: "review", error: "error" };
+  const lbl = { safe: "SAFE", medium: "MEDIUM RISK", critical: "SUSPICIOUS", review: "NEEDS REVIEW", error: "ERROR" };
   return el("span", "badge " + (map[r] || "medium"), lbl[r] || "MEDIUM RISK");
 }
 
@@ -516,6 +580,48 @@ function makeFieldGroup(label, valueNode, wide = false) {
   return fg;
 }
 
+function makeEvidenceBlock(evidenceItems, fallbackReasoning) {
+  if (!evidenceItems || evidenceItems.length === 0) {
+    return el("div", "reasoning-box", fallbackReasoning);
+  }
+  const list = el("div", "evidence-list");
+  evidenceItems.forEach(ev => {
+    const row = el("div", "evidence-row");
+    row.appendChild(el("span", "rule-pill", ev.rule_id || "RULE"));
+    if (typeof ev.weight === "number") {
+      row.appendChild(el("span", "weight-pill", "+" + ev.weight));
+    }
+    row.appendChild(el("strong", "", ev.signal || ""));
+    if (ev.reason) {
+      row.appendChild(document.createTextNode(" \u2014 " + ev.reason));
+    }
+    list.appendChild(row);
+  });
+  return list;
+}
+
+function makeAttachmentDetails(attDetails, legacyNames) {
+  if (!attDetails || attDetails.length === 0) {
+    return makeTagList(legacyNames, "None");
+  }
+  const wrap = document.createElement("div");
+  attDetails.forEach(att => {
+    const box = el("div", "att-detail-box");
+    const status = att.inspection_status || "ANALYZED";
+    const magic = att.magic_type || "UNKNOWN";
+    const summary = (att.filename || "unnamed") + " [" + status + " | magic=" + magic + " | " + (att.size_bytes || 0) + " B]";
+    box.appendChild(el("div", "", summary));
+    if (att.sha256) {
+      box.appendChild(el("div", "muted-none", "SHA-256: " + att.sha256));
+    }
+    if (att.static_findings && att.static_findings.length > 0) {
+      box.appendChild(el("div", "muted-none", "Findings: " + att.static_findings.join(", ")));
+    }
+    wrap.appendChild(box);
+  });
+  return wrap;
+}
+
 function buildEmailCards() {
   const list = document.getElementById("email-list");
   clearNode(list);
@@ -530,6 +636,9 @@ function buildEmailCards() {
     headerBtn.setAttribute("aria-expanded", "false");
     headerBtn.appendChild(el("span", "email-num", e.num + "/" + total));
     headerBtn.appendChild(el("span", "email-subject", e.subject));
+    if (e.severity && e.confidence) {
+      headerBtn.appendChild(el("span", "badge sev-pill", e.severity + " | " + e.confidence + " (" + (e.score ?? 0) + ")"));
+    }
     headerBtn.appendChild(makeRiskBadge(e.risk));
     headerBtn.appendChild(el("span", "email-date", e.date));
     const chev = el("span", "chevron", "\u25BC");
@@ -545,7 +654,7 @@ function buildEmailCards() {
 
     inner.appendChild(makeFieldGroup("From", el("div", "field-value", e.from)));
     inner.appendChild(makeFieldGroup("Reply-To", el("div", "field-value", e.replyTo)));
-    inner.appendChild(makeFieldGroup("Received From", el("div", "field-value", e.received)));
+    inner.appendChild(makeFieldGroup("Received / Origin Hop", el("div", "field-value", e.received)));
 
     const authRow = el("div", "auth-row");
     authRow.appendChild(makeAuthPill("SPF", e.auth.spf));
@@ -556,10 +665,35 @@ function buildEmailCards() {
     inner.appendChild(makeFieldGroup("Authentication", authRow));
 
     inner.appendChild(makeFieldGroup("Attack Technique", el("div", "field-value hi", e.technique)));
-    inner.appendChild(makeFieldGroup("Attachments", makeTagList(e.attachments, "None")));
+    inner.appendChild(makeFieldGroup("Attachments", makeAttachmentDetails(e.attachmentDetails, e.attachments)));
     inner.appendChild(makeFieldGroup("Extracted IOCs", makeTagList(e.iocs, "None detected"), true));
     inner.appendChild(makeFieldGroup("Extracted Links", makeTagList(e.links, "None"), true));
-    inner.appendChild(makeFieldGroup("Analyst Reasoning", el("div", "reasoning-box", e.reasoning), true));
+    inner.appendChild(makeFieldGroup("Explainable Detection Evidence", makeEvidenceBlock(e.evidenceItems, e.reasoning), true));
+
+    if (e.attackMapping && e.attackMapping.length > 0) {
+      const attWrap = document.createElement("div");
+      e.attackMapping.forEach(m => {
+        attWrap.appendChild(el("span", "attack-pill", m.technique_id + " \u2014 " + m.technique_name + " (" + (m.confidence || "MEDIUM") + ")"));
+      });
+      inner.appendChild(makeFieldGroup("MITRE ATT&CK Mapping", attWrap, true));
+    }
+
+    if (e.enrichment && e.enrichment.length > 0) {
+      const enrStrings = e.enrichment.map(r => r.provider + ": " + r.indicator + " -> " + r.verdict + " (" + r.source_status + ")");
+      inner.appendChild(makeFieldGroup("Threat Intelligence Enrichment", makeTagList(enrStrings, "None"), true));
+    }
+
+    if (e.recommendations && e.recommendations.length > 0) {
+      inner.appendChild(makeFieldGroup("Recommended Actions", el("div", "reasoning-box", e.recommendations.join(" | ")), true));
+    }
+
+    if (e.limitations && e.limitations.length > 0) {
+      inner.appendChild(makeFieldGroup("Analysis Limitations", el("div", "limitation-note", e.limitations.join(" | ")), true));
+    }
+
+    if (e.evidenceHash) {
+      inner.appendChild(makeFieldGroup("Evidence Integrity", el("div", "field-value", "SHA-256: " + e.evidenceHash + " | Ingested: " + (e.ingestedAt || "N/A")), true));
+    }
 
     body.appendChild(inner);
     card.appendChild(headerBtn);
@@ -572,7 +706,7 @@ function typeClass(t) {
   return {
     "Domain": "domain",
     "IPv4": "ipv4",
-    "IPv6": "ipv4",
+    "IPv6": "ipv6",
     "URL": "url",
     "Filename": "filename",
     "SHA-256": "sha256",
@@ -643,12 +777,14 @@ function buildKanban() {
   Object.values(cols).forEach(id => clearNode(document.getElementById(id)));
 
   activeEmails.forEach(e => {
-    const col = document.getElementById(cols[e.risk]);
+    const targetKey = (e.risk === "review" || e.risk === "error") ? "medium" : e.risk;
+    const col = document.getElementById(cols[targetKey]);
     if (!col) return;
-    counts[e.risk] = (counts[e.risk] || 0) + 1;
+    counts[targetKey] = (counts[targetKey] || 0) + 1;
 
-    const card = el("div", "kanban-card " + cc[e.risk]);
-    card.appendChild(el("div", "kc-num", "Email " + e.num + " — " + e.date));
+    const card = el("div", "kanban-card " + (cc[targetKey] || "medium-card"));
+    const tag = e.risk === "review" ? " [NEEDS REVIEW]" : (e.risk === "error" ? " [PARSE ERROR]" : "");
+    card.appendChild(el("div", "kc-num", "Email " + e.num + " \u2014 " + e.date + tag));
     card.appendChild(el("div", "kc-subject", e.subject));
     const techPrefix = e.technique.startsWith("None") ? "\u2713 No threat detected" : "\u26A1 " + e.technique;
     card.appendChild(el("div", "kc-tech", techPrefix));
@@ -670,17 +806,31 @@ function renderAll() {
   buildKanban();
 }
 
-function mapClassificationToRisk(cls) {
+function mapClassificationToRisk(cls, detCls) {
   const up = String(cls || "").toUpperCase();
+  const detUp = String(detCls || "").toUpperCase();
+  if (up === "ERROR" || detUp === "ERROR") return "error";
+  if (detUp === "NEEDS_REVIEW" && up !== "SUSPICIOUS" && up !== "HIGH_RISK") return "review";
   if (up === "SAFE") return "safe";
-  if (up === "MEDIUM RISK") return "medium";
+  if (up === "MEDIUM RISK" || up === "MEDIUM_RISK") return "medium";
   return "critical";
+}
+
+function parseTimelineDay(dateStr, fallbackIdx) {
+  const parsed = Date.parse(dateStr);
+  if (Number.isFinite(parsed)) {
+    return Math.floor(parsed / 86400000);
+  }
+  return fallbackIdx;
 }
 
 function convertParserReports(rawData) {
   const reports = Array.isArray(rawData) ? rawData : [rawData];
-  if (!reports.length || !reports[0] || !reports[0].headers) {
-    throw new Error("Expected soc_email_parser.py JSON output (object or array with 'headers').");
+  const validShape = reports.length > 0 && reports.every(
+    r => r && typeof r === "object" && (r.headers || r.risk_assessment || r.detection || r.file || r.error)
+  );
+  if (!validShape) {
+    throw new Error("Expected soc_email_parser.py JSON output (object or array of report objects).");
   }
 
   const emails = [];
@@ -689,21 +839,25 @@ function convertParserReports(rawData) {
   function addIOC(type, indicator, threat, source, action) {
     const key = type + "::" + indicator;
     if (!dedupIOCs.has(key)) {
-      dedupIOCs.set(key, { type, indicator, threat, source, action });
+      dedupIOCs.set(key, { type, indicator, threat, sourceSet: new Set([source]), action });
     } else {
-      const existing = dedupIOCs.get(key);
-      if (!existing.source.includes(source)) existing.source += ", " + source;
+      dedupIOCs.get(key).sourceSet.add(source);
     }
   }
 
+  let schemaVer = "1.0 (legacy)";
   reports.forEach((rep, idx) => {
+    if (rep.schema_version) schemaVer = String(rep.schema_version);
     const hdr = rep.headers || {};
+    const hdrAll = rep.headers_all || {};
     const auth = rep.authentication || {};
     const riskObj = rep.risk_assessment || {};
-    const risk = mapClassificationToRisk(riskObj.classification);
+    const detObj = rep.detection || {};
+    const risk = mapClassificationToRisk(riskObj.classification, detObj.classification);
     const num = String(idx + 1).padStart(2, "0");
     const dateRaw = String(hdr.Date || "N/A");
     const dateShort = dateRaw.length > 16 ? dateRaw.slice(0, 16) : dateRaw;
+    const dayNum = parseTimelineDay(dateRaw, idx + 1);
     const anomalies = rep.header_anomalies || [];
     const reasons = riskObj.reasons || [];
     const iocObj = rep.iocs || {};
@@ -713,31 +867,49 @@ function convertParserReports(rawData) {
       .concat(iocObj.email_addresses || [])
       .concat(iocObj.suspicious_filenames || []);
 
+    const fromDisplay = (hdrAll.From && hdrAll.From.length > 1) ? hdrAll.From.join(" | ") : String(hdr.From || "N/A");
+    const rawHops = rep.received_hops || [];
+    const originHop = rawHops.length > 0 ? String(rawHops[rawHops.length - 1]) : "N/A";
+    const evObj = rep.evidence || {};
+    const evItems = detObj.evidence || [];
+    const topSignal = evItems.length > 0 ? evItems[0].signal : (anomalies[0] || detObj.classification || riskObj.classification || "Suspicious Indicator");
+
     emails.push({
       num,
       risk,
       date: dateShort,
-      dayNum: idx + 1,
+      dayNum,
       subject: String(hdr.Subject || rep.file || "(No Subject)"),
-      from: String(hdr.From || "N/A"),
+      from: fromDisplay,
       replyTo: String(hdr["Reply-To"] || "N/A"),
-      received: (rep.received_hops && rep.received_hops[0]) ? String(rep.received_hops[0]) : "N/A",
+      received: rawHops.length > 1 ? originHop + " (" + rawHops.length + " hops)" : originHop,
       auth: {
         spf: String(auth.spf || "unknown"),
         dkim: String(auth.dkim || "unknown"),
         dmarc: String(auth.dmarc || "unknown"),
-        tls: String(hdr["Authentication-Results"] || "").toLowerCase().includes("tls 1.3")
+        tls: String(hdr["Authentication-Results"] || originHop || "").toLowerCase().includes("tls 1.3")
           ? "1.3"
-          : String(hdr["Authentication-Results"] || "").toLowerCase().includes("tls 1.2") ? "1.2" : "None"
+          : String(hdr["Authentication-Results"] || originHop || "").toLowerCase().includes("tls 1.2") ? "1.2" : "None"
       },
-      technique: risk === "safe" ? "None — legitimate" : (anomalies[0] || riskObj.classification || "Suspicious Indicator"),
-      reasoning: reasons.join("; ") || "Parsed from soc_email_parser.py JSON.",
+      severity: detObj.severity || riskObj.severity || null,
+      confidence: detObj.confidence || riskObj.confidence || null,
+      score: typeof detObj.score === "number" ? detObj.score : riskObj.score,
+      technique: risk === "safe" ? "None \u2014 legitimate" : (risk === "error" ? "Parse Error" : topSignal),
+      reasoning: reasons.join("; ") || rep.error || "Parsed from soc_email_parser.py JSON.",
+      evidenceItems: evItems,
+      attackMapping: rep.attack_mapping || [],
+      enrichment: rep.enrichment || [],
+      recommendations: rep.recommendations || [],
+      limitations: rep.limitations || [],
+      evidenceHash: evObj.sha256 || null,
+      ingestedAt: evObj.ingested_at || null,
       iocs: emailIOCList,
       links: rep.extracted_links || [],
-      attachments: (rep.attachments || []).map(a => a.filename || "unnamed")
+      attachments: (rep.attachments || []).map(a => a.filename || "unnamed"),
+      attachmentDetails: rep.attachments || []
     });
 
-    if (risk !== "safe") {
+    if (risk !== "safe" && risk !== "error") {
       const srcLabel = rep.file || ("Email " + num);
       (iocObj.external_unverified_domains || []).forEach(d => addIOC("Domain", d, "External / Unverified Domain", srcLabel, "SEG & DNS Block"));
       (iocObj.ips || []).forEach(ip => addIOC(ip.includes(":") ? "IPv6" : "IPv4", ip, "Extracted Public IP", srcLabel, "Firewall Review / DROP"));
@@ -748,7 +920,49 @@ function convertParserReports(rawData) {
     }
   });
 
-  return { emails, iocs: Array.from(dedupIOCs.values()) };
+  const iocs = Array.from(dedupIOCs.values()).map(entry => ({
+    type: entry.type,
+    indicator: entry.indicator,
+    threat: entry.threat,
+    source: Array.from(entry.sourceSet).join(", "),
+    action: entry.action
+  }));
+
+  return { emails, iocs, schemaVer };
+}
+
+function setHeaderMetaImported(fileName, count, schemaVer) {
+  const meta = document.getElementById("header-meta");
+  clearNode(meta);
+  const addStrong = (label, val) => {
+    meta.appendChild(el("strong", "", label + ": "));
+    meta.appendChild(document.createTextNode(val));
+  };
+  addStrong("Dataset", fileName);
+  meta.appendChild(document.createTextNode("  |  "));
+  addStrong("Schema", "v" + schemaVer);
+  meta.appendChild(document.createTextNode("  |  "));
+  addStrong("Messages", String(count));
+  meta.appendChild(document.createTextNode("  |  "));
+  addStrong("Mode", "Offline Analysis");
+}
+
+function resetHeaderMetaDefault() {
+  const meta = document.getElementById("header-meta");
+  clearNode(meta);
+  const addStrong = (label, val) => {
+    meta.appendChild(el("strong", "", label + ": "));
+    meta.appendChild(document.createTextNode(val));
+  };
+  addStrong("Organization", "Solvex Industries Pvt. Ltd.");
+  meta.appendChild(document.createTextNode("  |  "));
+  addStrong("Target Mailbox", "Aditya Rao (Sr. Finance)");
+  meta.appendChild(document.createTextNode("  |  "));
+  addStrong("Period", "Jul 3\u201313, 2026");
+  meta.appendChild(document.createTextNode("  |  "));
+  addStrong("Report Date", "Jul 25, 2026");
+  document.getElementById("top-vec").textContent = "BEC";
+  document.getElementById("top-vec-sub").textContent = "Business Email Compromise";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -781,7 +995,9 @@ document.addEventListener("DOMContentLoaded", () => {
       activeEmails = converted.emails;
       activeIOCs = converted.iocs;
       document.getElementById("case-subtitle").textContent = "Loaded Parser Report: " + file.name;
-      document.getElementById("timeline-title").textContent = "Imported Report Sequence (" + activeEmails.length + " Messages)";
+      document.getElementById("timeline-title").textContent = "Imported Report Timeline (" + activeEmails.length + " Messages)";
+      setHeaderMetaImported(file.name, activeEmails.length, converted.schemaVer);
+      updateTopTechnique(activeEmails);
       statusEl.className = "";
       statusEl.textContent = "Loaded " + activeEmails.length + " email(s) and " + activeIOCs.length + " unique IOC(s) from " + file.name;
       renderAll();
@@ -798,6 +1014,7 @@ document.addEventListener("DOMContentLoaded", () => {
     activeIOCs = DEFAULT_IOCS.slice();
     document.getElementById("case-subtitle").textContent = "Case File CA-ETI-01";
     document.getElementById("timeline-title").textContent = "Attack Campaign Timeline \u2014 Jul 3\u201313, 2026";
+    resetHeaderMetaDefault();
     statusEl.className = "";
     statusEl.textContent = "Showing built-in forensic dataset (13 cases)";
     setFilter("all");
